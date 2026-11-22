@@ -1,5 +1,5 @@
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { env } from '$env/dynamic/private';
+import { ADMIN_PASSWORD_HASH } from '$app/env/private';
 import { redis } from './redis';
 
 export const SESSION_COOKIE = 'admin_session';
@@ -12,7 +12,7 @@ const SESSION_KEY_PREFIX = 'session:';
  * Erzeugt wird dieser Wert mit `npm run admin:hash-password`.
  */
 export function verifyAdminPassword(password: string): boolean {
-	const stored = env.ADMIN_PASSWORD_HASH;
+	const stored = ADMIN_PASSWORD_HASH;
 	if (!stored) {
 		console.error('ADMIN_PASSWORD_HASH ist nicht gesetzt.');
 		return false;

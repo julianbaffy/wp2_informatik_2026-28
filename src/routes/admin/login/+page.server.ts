@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import type { Actions, PageServerLoad } from './$types';
-import { verifyAdminPassword, createAdminSession, SESSION_COOKIE } from '$lib/server/auth.server';
+import { verifyAdminPassword, createAdminSession, SESSION_COOKIE } from '#lib/server/auth.server.ts';
 
 export const prerender = false;
 

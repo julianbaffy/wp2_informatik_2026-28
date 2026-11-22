@@ -3,21 +3,20 @@
     import GameGrid from "./GameGrid.svelte";
     import GameTabsControls from "./GameTabsControls.svelte";
     import { onMount, } from "svelte";
-    import type { WebsiteLink } from '$lib/types/customTypes';
+    import type { WebsiteLink } from '#lib/types/customTypes.ts';
     import { page } from "$app/state";
-    import { replaceState } from "$app/navigation";
+    import { goto } from "$app/navigation";
 
-    let {courses, links, startPosition='auto', smallButtons=false } = $props();
+    let { courses, links, startPosition = 'auto', smallButtons = false } = $props();
+    let currentPosition = $state('1');
 
-    let currentPosition=$state('1');
-
-    function updateSearchParams(courseID: string){
-        const params = new URLSearchParams(page.url.searchParams);
+    function updateSearchParams(courseID: string) {
+        const params = new URLSearchParams(page.url.searchParams.toString());
         params.set('course', courseID);
 
         const newUrl = `${page.url.pathname}?${params.toString()}`;
 
-        replaceState(newUrl, page.state);
+        goto(newUrl, { shallow: true, replace: true, state: page.state });
     }
 
     function openTab(id: string){
@@ -33,14 +32,14 @@
         }
         updateSearchParams(id);
     }
-    
+
     // Intersection-Observer for tab-controls sentinel
 
     let tabContainer: HTMLDivElement;
-	let isSticky = $state(false);
+    let isSticky = $state(false);
 
-	// Intersection Observer einrichten
-	onMount(() => {
+    // Intersection Observer einrichten
+    onMount(() => {
         let resolved = false;
 
         // 1. StartPosition aus Props
@@ -62,52 +61,52 @@
         }
         
         // 3. Erster nicht-leerer Kurs
-            if (!resolved && courses.length > 0 && links.length > 0) {
-                for (let course of courses) {
-                    if (links.some((link: WebsiteLink) => link.courseID === course.courseID)) {
-                        currentPosition = course.courseID;
-                        openTab(course.courseID);
-                        resolved = true;
-                        break;
-                    }
+        if (!resolved && courses.length > 0 && links.length > 0) {
+            for (let course of courses) {
+                if (links.some((link: WebsiteLink) => link.courseID === course.courseID)) {
+                    currentPosition = course.courseID;
+                    openTab(course.courseID);
+                    resolved = true;
+                    break;
                 }
             }
-        
-         // 4. Fallback: erster Kurs
+        }
+
+        // 4. Fallback: erster Kurs
         if (!resolved && courses.length > 0) {
             currentPosition = courses[0].courseID;
             openTab(currentPosition);
         }
 
-		function checkSticky() {
-			const rect = tabContainer?.getBoundingClientRect();
-			isSticky = rect?.top <= 14;
-		}
+        function checkSticky() {
+            const rect = tabContainer?.getBoundingClientRect();
+            isSticky = rect?.top <= 14;
+        }
 
-		window.addEventListener('scroll', checkSticky, { passive: true });
-		checkSticky();
+        window.addEventListener('scroll', checkSticky, { passive: true });
+        checkSticky();
 
-		return () => {
-			window.removeEventListener('scroll', checkSticky);
-		};
-	});
+        return () => {
+            window.removeEventListener('scroll', checkSticky);
+        };
+    });
 </script>
 
 
 <div class="tab-container w-full mt-8" bind:this={tabContainer}>
-	{#if isSticky}
-		<div class="sticky-blur-overlay pointer-events-none"></div>
-	{/if}
+    {#if isSticky}
+        <div class="sticky-blur-overlay pointer-events-none"></div>
+    {/if}
 
     <div class="tab-controls sticky top-14 w-full h-auto relative z-20">
-		<div class="tab-buttons-inner w-full h-auto flex pb-4">
-			{#each courses as course}
+        <div class="tab-buttons-inner w-full h-auto flex pb-4">
+            {#each courses as course}
 				<div class="button-container w-full text-center py-4 border-gray-400 z-15 {currentPosition === course.courseID ? 'border-x border-t rounded-t-[8px] bg-gradient-to-b from-white to-transparent' : 'border-b-1 hover:bg-gradient-to-t hover:from-white hover:to-transparent'} transition-opacity duration-200">
 					<GameTabsControls courseID={course.courseID} courseTeacher={course.teacher} isActive={currentPosition === course.courseID} smallButtons={smallButtons} openTab={openTab} />
-				</div>
-			{/each}
-		</div>
-	</div>
+                </div>
+            {/each}
+        </div>
+    </div>
     <div class="tab-content w-full">
         {#each courses as course, i}
             <div id={course.courseID} class="tab-item {currentPosition === course.courseID ? 'block' : 'hidden'}">

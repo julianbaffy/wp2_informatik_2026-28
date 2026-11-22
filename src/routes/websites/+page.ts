@@ -1,6 +1,6 @@
-import type { WebsiteLink, Course } from '$lib/types/customTypes';
-import rawLinks from '$lib/generated/websites/links.json';
-import rawCourses from '$lib/generated/websites/courses.json';
+import type { WebsiteLink, Course } from '#lib/types/customTypes.ts';
+import rawLinks from '#lib/generated/websites/links.json';
+import rawCourses from '#lib/generated/websites/courses.json';
 import type { PageLoad } from '../$types';
 
 export const prerender = true;

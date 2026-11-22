@@ -1,10 +1,10 @@
  <script lang="ts">
-  import ArrowToIcon from "$lib/images/ArrowToIcon.svelte";
+  import ArrowToIcon from "#lib/images/ArrowToIcon.svelte";
 	import LikeButton from "../LikeButton.svelte";
-	import { showHeartsFor } from "$lib/stores/likes.svelte";
-	import type { WebsiteLink } from "$lib/types/customTypes";
+	import { showHeartsFor } from "#lib/stores/likes.svelte.ts";
+	import type { WebsiteLink } from "#lib/types/customTypes.ts";
 	import DeviceMockups from "./DeviceMockups.svelte";
-  import websiteThumbnailFallback from "$lib/images/WebsiteThumbnailFallbackNew.png";
+  import websiteThumbnailFallback from "#lib/images/WebsiteThumbnailFallbackNew.png";
 	import { onMount, tick } from "svelte";
 
   let {courseID = "1", links} : {courseID: string, links: WebsiteLink[]} = $props()

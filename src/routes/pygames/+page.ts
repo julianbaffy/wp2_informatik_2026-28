@@ -1,6 +1,6 @@
-import type { GameLink, Course } from '$lib/types/customTypes';
-import rawGames from '$lib/generated/games/games.json';
-import rawCourses from '$lib/generated/games/courses.json';
+import type { GameLink, Course } from '#lib/types/customTypes.ts';
+import rawGames from '#lib/generated/games/games.json';
+import rawCourses from '#lib/generated/games/courses.json';
 import type { PageLoad } from '../$types';
 
 export const prerender = true;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Screensaver from '$lib/images/Screensaver.png';
+	import Screensaver from '#lib/images/Screensaver.png';
 </script>
 
 <div class='device-collection'>

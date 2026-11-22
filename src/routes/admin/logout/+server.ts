@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { SESSION_COOKIE, destroySession } from '$lib/server/auth.server';
+import { SESSION_COOKIE, destroySession } from '#lib/server/auth.server.ts';
 
 export const prerender = false;
 

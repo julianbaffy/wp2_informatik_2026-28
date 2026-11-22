@@ -6,12 +6,12 @@ import {
 	getVisibleHeartsCourses,
 	resetPages,
 	toggleHeartsVisibility
-} from '$lib/server/likes.server';
-import gameCoursesData from '$lib/generated/games/courses.json';
-import gameLinksData from '$lib/generated/games/games.json';
-import websiteCoursesData from '$lib/generated/websites/courses.json';
-import websiteLinksData from '$lib/generated/websites/links.json';
-import type { Course, GameLink, WebsiteLink } from '$lib/types/customTypes';
+} from '#lib/server/likes.server.ts';
+import gameCoursesData from '#lib/generated/games/courses.json';
+import gameLinksData from '#lib/generated/games/games.json';
+import websiteCoursesData from '#lib/generated/websites/courses.json';
+import websiteLinksData from '#lib/generated/websites/links.json';
+import type { Course, GameLink, WebsiteLink } from '#lib/types/customTypes.ts';
 
 export const prerender = false;
 

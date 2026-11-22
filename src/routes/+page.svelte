@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import Spaceshooter from '$lib/images/Spaceshooter.jpg';
-	import DeviceMockups from "$lib/Components/Websites/DeviceMockups.svelte";
-	import GenerateClickables from '$lib/Components/Clickables/generateClickables.svelte';
+	import Spaceshooter from '#lib/images/Spaceshooter.jpg';
+	import DeviceMockups from "#lib/Components/Websites/DeviceMockups.svelte";
+	import GenerateClickables from '#lib/Components/Clickables/generateClickables.svelte';
 
 	let width = $state(0);
 

@@ -1,11 +1,11 @@
 <script lang="ts">
-    import GameTabs from "$lib/Components/Games/GameTabs.svelte";
+    import GameTabs from "#lib/Components/Games/GameTabs.svelte";
 	import { onMount } from "svelte";
-	import type { Course, GameLink } from "$lib/types/customTypes";
-	import Online from "$lib/images/online-gaming.svelte";
-	import Download1 from "$lib/images/download1.svelte";
-	import ArrowUpRight from "$lib/images/ArrowUpRight.svelte";
-	import { useLikePolling } from "$lib/stores/likes.svelte";
+	import type { Course, GameLink } from "#lib/types/customTypes.ts";
+	import Online from "#lib/images/online-gaming.svelte";
+	import Download1 from "#lib/images/download1.svelte";
+	import ArrowUpRight from "#lib/images/ArrowUpRight.svelte";
+	import { useLikePolling } from "#lib/stores/likes.svelte.ts";
 	
 	let { data } : {data: { links: GameLink[], courses: Course[];}} = $props();
 

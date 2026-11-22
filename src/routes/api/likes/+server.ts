@@ -4,11 +4,11 @@ import {
 	getLikeInfoForIds,
 	getVisibleHeartsCourses,
 	toggleVote
-} from '$lib/server/likes.server';
-import { getOrCreateVoterId } from '$lib/server/voter.server';
-import gameLinksData from '$lib/generated/games/games.json';
-import websiteLinksData from '$lib/generated/websites/links.json';
-import type { GameLink, WebsiteLink } from '$lib/types/customTypes';
+} from '#lib/server/likes.server.ts';
+import { getOrCreateVoterId } from '#lib/server/voter.server.ts';
+import gameLinksData from '#lib/generated/games/games.json';
+import websiteLinksData from '#lib/generated/websites/links.json';
+import type { GameLink, WebsiteLink } from '#lib/types/customTypes.ts';
 
 export const prerender = false;
 

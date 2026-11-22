@@ -1,9 +1,9 @@
 <script lang="ts">
-    import WebsiteTabs from "$lib/Components/Websites/WebsiteTabs.svelte";
+    import WebsiteTabs from "#lib/Components/Websites/WebsiteTabs.svelte";
 	import { onMount } from "svelte";
-	import type { Course, WebsiteLink } from "$lib/types/customTypes";
-	import meme from '$lib/images/modern_webdevelopement.png';
-	import { useLikePolling } from "$lib/stores/likes.svelte";
+	import type { Course, WebsiteLink } from "#lib/types/customTypes.ts";
+	import meme from '#lib/images/modern_webdevelopement.png';
+	import { useLikePolling } from "#lib/stores/likes.svelte.ts";
 	
 	let { data } : {data: { links: WebsiteLink[], courses: Course[];}} = $props();
 

@@ -1,11 +1,11 @@
 <script lang="ts">
-    import type { GameLink } from "$lib/types/customTypes";
-    import Download1 from "$lib/images/download1.svelte";
-    import OnlineGaming from "$lib/images/online-gaming.svelte";
+    import type { GameLink } from "#lib/types/customTypes.ts";
+    import Download1 from "#lib/images/download1.svelte";
+    import OnlineGaming from "#lib/images/online-gaming.svelte";
     import LikeButton from "../LikeButton.svelte";
-    import { showHeartsFor } from "$lib/stores/likes.svelte";
+    import { showHeartsFor } from "#lib/stores/likes.svelte.ts";
     import { onMount, tick } from "svelte";
-    import GamesThumbnailFallback from "$lib/images/GamesThumbnailFallback.png";
+    import GamesThumbnailFallback from "#lib/images/GamesThumbnailFallback.png";
 
   let {courseID = "1", links} : {courseID: string, links: GameLink[]} = $props()
   // Filtere die Links basierend auf der übergebenen CourseID

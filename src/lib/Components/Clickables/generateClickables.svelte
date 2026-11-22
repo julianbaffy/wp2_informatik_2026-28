@@ -1,8 +1,8 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import Rock from "$lib/images/rock.png";
-    import Heart from "$lib/images/heart.png";
-    import Explosion from "$lib/images/explosion.png";
+    import Rock from "#lib/images/rock.png";
+    import Heart from "#lib/images/heart.png";
+    import Explosion from "#lib/images/explosion.png";
 
     type ClickableType = "rock" | "heart" | "explosion";
 

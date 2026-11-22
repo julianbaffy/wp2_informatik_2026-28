@@ -1,6 +1,6 @@
 <script lang="ts">
-	import HeartIcon from '$lib/images/HeartIcon.svelte';
-	import { likeInfo, toggleLike } from '$lib/stores/likes.svelte';
+	import HeartIcon from '#lib/images/HeartIcon.svelte';
+	import { likeInfo, toggleLike } from '#lib/stores/likes.svelte.ts';
 
 	let { id, courseID }: { id: string; courseID: string } = $props();
 

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 
 export const VOTER_COOKIE = 'voter_id';
 const VOTER_MAX_AGE = 60 * 60 * 24 * 365; // 1 Jahr
