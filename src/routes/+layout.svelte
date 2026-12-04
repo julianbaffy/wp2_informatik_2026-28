@@ -2,14 +2,7 @@
 	import Header from './Header.svelte';
 	import '../app.css';
 	import { page, type Page } from '$app/state';
-	import { afterNavigate } from '$app/navigation';
 	import GenerateClickables from '#lib/Components/Clickables/generateClickables.svelte';
-
-	afterNavigate(({ shallow, type }) => {
-		if (shallow && type === 'goto') return;
-
-		window.scrollTo(0, 0);
-	});
 
 	// Definiere die möglichen Titel basierend auf dem Pfad
     const titles: Record<string, string> = {
