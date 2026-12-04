@@ -21,7 +21,7 @@
 <div class="app">
 	<Header />
 	<div class="main-container"><main>{@render children()}</main></div>
-	<footer><div><a href="/impress">Impressum</a></div></footer>
+	<footer><div><a href="/impress">Impressum &amp; Datenschutz</a></div></footer>
 
 	<div
 		class="absolute top-0 left-0 w-full h-full overflow-hidden {currentTitle === "Pygames" ? "block" : "hidden"}"
